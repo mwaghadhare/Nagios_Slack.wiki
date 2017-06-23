@@ -1,9 +1,9 @@
 Step 1)
 Nagios command with shell script for sending data to slack channel  
 Add following script to the path /usr/local/bin/slack_nagios.sh
-=====================================================================
+==============================================================
 ``
-[root@My-POC-NAGIOS ~]# cat /usr/local/bin/slack_nagios.sh
+[root@My-POC-NAGIOS ~] cat /usr/local/bin/slack_nagios.sh
 #!/bin/bash
 
 WEBHOST_NAGIOS="10.X.X.X"
@@ -63,15 +63,15 @@ define contact {
       host_notification_commands               notify-host-by-slack
 }
 
-=======================================================================
+==============================================================
 Step 3
 Add command in /usr/local/nagios/etc/commands.cfg
 
-[root@My-POC-NAGIOS~]# cat /usr/local/nagios/etc/objects/commands.cfg
+[root@My-POC-NAGIOS~] cat /usr/local/nagios/etc/objects/commands.cfg
 define command {
       command_name     notify-service-by-slack
       command_line /usr/local/bin/slack_nagios.sh -field slack_channel=#infra-alerts -field HOSTALIAS="$HOSTNAME$" -field SERVICEDESC="$SERVICEDESC$" -field SERVICESTATE="$SERVICESTATE$" -field SERVICEOUTPUT="$SERVICEOUTPUT$" -field NOTIFICATIONTYPE="$NOTIFICATIONTYPE$"
 }
-========================================================================
+================================================================
 Step 4
 Restart nagios service
