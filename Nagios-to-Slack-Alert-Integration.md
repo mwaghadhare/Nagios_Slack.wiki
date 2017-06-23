@@ -1,7 +1,8 @@
-# Step 1)
+Step 1)
 Nagios command with shell script for sending data to slack channel  
 Add following script to the path /usr/local/bin/slack_nagios.sh
 =====================================================================
+``
 [root@My-POC-NAGIOS ~]# cat /usr/local/bin/slack_nagios.sh
 #!/bin/bash
 
@@ -38,7 +39,7 @@ WEBHOOK_URL="Slack incoming webhook"
 #request for posting to a channel
 curl -X POST --data "payload={\"channel\": \"${SLACK_CHANNEL}\", \"username\": \"${SLACK_USERNAME}\", \"icon_emoji\": \":vertical_traffic_light:\", \"text\": \"${ICON_EMOJI} HOST: ${NAGIOS_HOSTNAME}   SERVICE: ${NAGIOS_SERVICEDISPLAYNAME} STATE: ${NAGIOS_SERVICESTATE} MESSAGE: ${NAGIOS_SERVICEOUTPUT} <http://${WEBHOST_NAGIOS}/usr/local/nagios/sbin/extinfo.cgi?host=${NAGIOS_HOSTNAME}|See Nagios>\"}" ${WEBHOOK_URL}
 
-
+``
 ===========================================================
 
 #Step 2
